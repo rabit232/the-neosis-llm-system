@@ -179,3 +179,15 @@ eth-account>=0.7.0
 mlflow>=1.28.0
 wandb>=0.13.0
 tensorboard>=2.9.0
+
+# UEFI Development Dependencies
+nasm>=2.15.0
+binutils>=2.35
+gcc>=9.0
+qemu-system-x86>=5.0
+
+# Additional Python packages for UEFI engine
+pycparser>=2.20
+elftools>=0.27
+capstone>=4.0
+
