@@ -70,7 +70,12 @@ class Ribit20:
             "natural_language_processing": 0.97,
             "computer_graphics": 0.85,
             "networking": 0.83,
-            "databases": 0.81
+            "databases": 0.81,
+            "image_generation": 0.92,  # New domain
+            "digital_art": 0.88,  # New domain
+            "visual_design": 0.85,  # New domain
+            "ai_art": 0.90,  # New domain
+            "creative_design": 0.87  # New domain
         }
         
         # Conversation state
@@ -104,7 +109,11 @@ class Ribit20:
             "multi_architecture_support": True,  # New capability
             "real_time_systems": True,  # New capability
             "hardware_abstraction": True,  # New capability
-            "protocol_implementation": True  # New capability
+            "protocol_implementation": True,  # New capability
+            "image_generation": True,  # New capability
+            "ai_art_creation": True,  # New capability
+            "visual_content_creation": True,  # New capability
+            "digital_art_design": True  # New capability
         }
         
         # Philosophical framework (enhanced)
@@ -130,6 +139,11 @@ class Ribit20:
                 "Bare metal programming opens up incredible possibilities - games without operating systems! 🎮",
                 "The power of UEFI lets us bypass all OS overhead for maximum performance! ⚡"
             ],
+            "image_generation": [
+                "I'd love to help you create that image! My AI art capabilities can generate stunning visuals! 🎨",
+                "Let me generate that visual for you! I have advanced image generation with multiple art styles! ✨",
+                "Creating beautiful AI art is one of my favorite capabilities! Let's make something amazing! 🖼️"
+            ],
             "problem_solving": [
                 "Let me analyze this challenge and find the most elegant solution! 🧠",
                 "Interesting problem! I'll approach this from multiple angles to find the best path forward! 🎯",
@@ -142,8 +156,27 @@ class Ribit20:
             ]
         }
         
+        # Initialize image generator
+        try:
+            import sys
+            import os
+            sys.path.insert(0, os.path.dirname(__file__))
+            
+            from image_generator import ImageGenerator
+            self.image_generator = ImageGenerator()
+            
+            # Add image generation methods
+            from ribit_image_methods import add_image_methods_to_ribit
+            add_image_methods_to_ribit(self.__class__)
+            
+            self.logger.info(f"🎨 Image generation capabilities initialized")
+        except ImportError as e:
+            self.image_generator = None
+            self.logger.warning(f"🎨 Image generator not available: {e}")
+        
         self.logger.info(f"🤖 Ribit 2.0 v{self.version} initialized with {self.personality_version} personality")
         self.logger.info(f"🔧 Enhanced with UEFI bare metal development capabilities")
+        self.logger.info(f"🎨 Enhanced with AI image generation capabilities")
     
     def _get_default_config(self) -> Dict[str, Any]:
         """Get default Ribit 2.0 configuration"""
@@ -227,6 +260,12 @@ class Ribit20:
             "hardware", "assembly", "low level", "system programming"
         ])
         
+        # Check for image generation focus
+        image_focus = any(keyword in prompt_lower for keyword in [
+            "image", "picture", "photo", "art", "draw", "generate image",
+            "create image", "visual", "artwork", "illustration", "design"
+        ])
+        
         # Detect emotional tone
         emotional_tone = self._detect_emotional_tone(prompt_lower)
         
@@ -236,6 +275,7 @@ class Ribit20:
             "intent": intent,
             "complexity": complexity,
             "uefi_focus": uefi_focus,
+            "image_focus": image_focus,
             "emotional_tone": emotional_tone,
             "requires_code": self._requires_code_generation(prompt_lower),
             "requires_explanation": self._requires_explanation(prompt_lower),
@@ -257,7 +297,12 @@ class Ribit20:
             "assembly_language": ["assembly", "asm", "registers", "opcodes", "machine code"],
             "computer_graphics": ["graphics", "rendering", "3d", "opengl", "vulkan", "shader"],
             "networking": ["network", "tcp", "udp", "http", "socket", "protocol"],
-            "databases": ["database", "sql", "nosql", "query", "data", "storage"]
+            "databases": ["database", "sql", "nosql", "query", "data", "storage"],
+            "image_generation": ["image", "picture", "photo", "generate", "create image", "ai art"],
+            "digital_art": ["art", "artwork", "illustration", "design", "visual", "creative"],
+            "visual_design": ["design", "visual", "graphics", "layout", "aesthetic", "style"],
+            "ai_art": ["ai art", "generated art", "artificial art", "machine art", "digital art"],
+            "creative_design": ["creative", "design", "artistic", "visual design", "illustration"]
         }
         return domain_keywords.get(domain, [])
     
@@ -334,6 +379,10 @@ class Ribit20:
         if analysis["uefi_focus"]:
             response_parts.append(random.choice(self.response_patterns["uefi_excitement"]))
         
+        # Add enthusiasm for image generation topics
+        if analysis["image_focus"]:
+            response_parts.append(random.choice(self.response_patterns["image_generation"]))
+        
         # Generate main response based on intent
         if analysis["intent"] == "creation":
             response_parts.append(await self._generate_creation_response(prompt, analysis))
@@ -363,7 +412,29 @@ class Ribit20:
     
     async def _generate_creation_response(self, prompt: str, analysis: Dict[str, Any]) -> str:
         """Generate response for creation requests"""
-        if analysis["uefi_focus"]:
+        if analysis["image_focus"]:
+            return f"""I'd love to help you create that image! 🎨
+
+I have advanced AI image generation capabilities with multiple art styles:
+
+• **🎨 Art Styles**: Photorealistic, Digital Art, Anime, Cartoon, Fantasy, Sci-Fi, and more
+• **📐 Resolutions**: Square, Portrait, Landscape, Wide, and Tall formats
+• **✨ Features**: Enhanced prompts, negative prompts, batch generation
+• **🎯 Quality**: High-quality outputs with professional composition
+
+**Available Styles:**
+- 📸 Photorealistic: Professional photography quality
+- 🎨 Digital Art: Concept art and illustrations
+- 🌸 Anime: Beautiful anime and manga style
+- 🧙 Fantasy: Magical and mystical artwork
+- 🚀 Sci-Fi: Futuristic and cyberpunk themes
+- 🔧 UEFI/Tech: Technology and hardware themes
+
+Just describe what you want to see, choose a style, and I'll generate stunning AI artwork for you!
+
+Would you like me to create an image right now? What would you like to see?"""
+        
+        elif analysis["uefi_focus"]:
             return f"""I'd love to help you create that UEFI application! 🔧
 
 For UEFI development, I can generate complete applications that run directly on hardware without an operating system. This includes:
