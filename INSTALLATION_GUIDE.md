@@ -5,27 +5,43 @@
 The **Neosis LLM System** is a revolutionary unified AI platform that combines:
 
 - **🧠 Ribit 2.0**: Advanced AI reasoning and consciousness
+
 - **💾 ASEEL-MANUS Memory Key**: Persistent AI memory and context
+
 - **🏗️ Text-to-APK Engine**: Natural language to Android applications
+
 - **🔧 Enhanced UEFI Engine**: Bare metal firmware development with LLVM
+
 - **🎨 Image Generation**: AI-powered visual creativity
+
 - **🌐 Matrix Integration**: Real-time collaboration and communication
+
 - **🔍 Web Search & Wikipedia**: Information retrieval and research
 
 ## 🎯 System Requirements
 
 ### **Minimum Requirements**
+
 - **OS**: Ubuntu 20.04+ / Debian 11+ / CentOS 8+ / macOS 11+ / Windows 10+ (WSL2)
+
 - **RAM**: 8GB (16GB recommended)
+
 - **Storage**: 20GB free space (50GB recommended)
+
 - **CPU**: 4 cores (8 cores recommended)
+
 - **Network**: Stable internet connection
 
 ### **Recommended Requirements**
+
 - **OS**: Ubuntu 22.04 LTS
+
 - **RAM**: 32GB
+
 - **Storage**: 100GB SSD
+
 - **CPU**: 8+ cores with AVX support
+
 - **GPU**: NVIDIA GPU with 8GB+ VRAM (for enhanced image generation)
 
 ## 🛠️ Installation Methods
@@ -37,11 +53,37 @@ The **Neosis LLM System** is a revolutionary unified AI platform that combines:
 git clone https://github.com/rabit232/the-neosis-llm-system.git
 cd the-neosis-llm-system
 
-# Run automated installation
-chmod +x install.sh
-./install.sh
+# Run automated installation with dependency fixes
+chmod +x install_unified.sh
+./install_unified.sh
 
-# Follow the interactive prompts
+# The script will handle dependency conflicts automatically
+```
+
+### **Method 1b: Quick Fix for Dependency Issues**
+
+If you encounter dependency errors like `google-generativeai>=0.3.0`, use this approach:
+
+```bash
+# Clone the repository
+git clone https://github.com/rabit232/the-neosis-llm-system.git
+cd the-neosis-llm-system
+
+# Create virtual environment
+python3 -m venv neosis_env
+source neosis_env/bin/activate
+
+# Install minimal requirements first
+pip install -r requirements_minimal.txt
+
+# Install additional packages individually (optional)
+pip install "google-generativeai>=0.1.0rc1" || echo "Google AI skipped"
+pip install matrix-nio || echo "Matrix support skipped"
+pip install numba || echo "Image generation limited"
+pip install wikipedia || echo "Wikipedia skipped"
+
+# Test the system
+python3 core/neosis_ribit_unified.py
 ```
 
 ### **Method 2: Manual Installation**
@@ -49,9 +91,10 @@ chmod +x install.sh
 #### **Step 1: System Dependencies**
 
 **Ubuntu/Debian:**
+
 ```bash
 # Update system
-sudo apt update && sudo apt upgrade -y
+1
 
 # Install essential packages
 sudo apt install -y python3 python3-pip python3-venv git curl wget
@@ -67,7 +110,8 @@ sudo apt install -y android-sdk-platform-tools-common
 ```
 
 **CentOS/RHEL/Fedora:**
-```bash
+
+```python
 # Update system
 sudo dnf update -y
 
@@ -83,6 +127,7 @@ sudo dnf install -y java-17-openjdk-devel
 ```
 
 **macOS:**
+
 ```bash
 # Install Homebrew if not present
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -365,9 +410,39 @@ python3 core/brain/image_generator.py
 
 ## 🔧 Troubleshooting
 
-### **Common Issues**
+#### **Common Issues**
 
-#### **1. LLVM/Clang Not Found**
+#### **1. Google Generative AI Version Conflict**
+```bash
+# Error: Could not find a version that satisfies the requirement google-generativeai>=0.3.0
+# Solution: Use compatible version
+pip install "google-generativeai>=0.1.0rc1"
+
+# Or skip Google AI and use OpenAI only
+pip install openai
+```
+
+#### **2. Numba Installation Issues**
+```bash
+# Error: numba installation failed
+# Solution: Install dependencies first
+sudo apt install -y gcc g++ python3-dev
+pip install llvmlite numba
+
+# Or skip numba-dependent features
+# The system will work without image generation
+```
+
+#### **3. Matrix Dependencies Missing**
+```bash
+# Error: No module named 'matrix' or 'aiohttp'
+# Solution: Install Matrix support
+pip install matrix-nio aiohttp python-olm
+
+# Or disable Matrix integration in config
+```
+
+#### **4. LLVM/Clang Not Found**
 ```bash
 # Install LLVM
 sudo apt install -y clang llvm lld llvm-dev
@@ -378,6 +453,7 @@ clang --version
 ```
 
 #### **2. Android SDK Issues**
+
 ```bash
 # Check environment variables
 echo $ANDROID_HOME
@@ -389,6 +465,7 @@ $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools"
 ```
 
 #### **3. Python Dependencies**
+
 ```bash
 # Reinstall dependencies
 pip install --force-reinstall -r requirements.txt
@@ -398,6 +475,7 @@ pip check
 ```
 
 #### **4. UEFI Compilation Errors**
+
 ```bash
 # Install GNU EFI
 sudo apt install -y gnu-efi
@@ -408,6 +486,7 @@ ls -la /usr/include/efi/
 ```
 
 #### **5. Memory Issues**
+
 ```bash
 # Increase swap space
 sudo fallocate -l 8G /swapfile
@@ -438,6 +517,7 @@ python3 core/neosis_ribit_unified.py
 ## 📚 Usage Examples
 
 ### **1. Create Android App**
+
 ```python
 import asyncio
 from core.neosis_ribit_unified import NeosisRibitUnified
@@ -459,6 +539,7 @@ asyncio.run(create_app())
 ```
 
 ### **2. Generate UEFI Application**
+
 ```python
 import asyncio
 from core.neosis_ribit_unified import NeosisRibitUnified
@@ -480,6 +561,7 @@ asyncio.run(create_uefi())
 ```
 
 ### **3. AI Conversation**
+
 ```python
 import asyncio
 from core.neosis_ribit_unified import NeosisRibitUnified
@@ -500,6 +582,7 @@ asyncio.run(chat())
 ```
 
 ### **4. Generate Images**
+
 ```python
 import asyncio
 from core.neosis_ribit_unified import NeosisRibitUnified
@@ -553,18 +636,26 @@ tar -xzf neosis_backup_YYYYMMDD.tar.gz -C /
 ### **Getting Help**
 
 1. **Documentation**: Check the `/docs` directory for detailed guides
-2. **Issues**: Report bugs on [GitHub Issues](https://github.com/rabit232/the-neosis-llm-system/issues)
-3. **Discussions**: Join [GitHub Discussions](https://github.com/rabit232/the-neosis-llm-system/discussions)
-4. **Matrix**: Join our Matrix room for real-time support
-5. **Email**: Contact support at help@neosis.ai
+
+1. **Issues**: Report bugs on [GitHub Issues](https://github.com/rabit232/the-neosis-llm-system/issues)
+
+1. **Discussions**: Join [GitHub Discussions](https://github.com/rabit232/the-neosis-llm-system/discussions)
+
+1. **Matrix**: Join our Matrix room for real-time support
+
+1. **Email**: Contact support at [help@neosis.ai](mailto:help@neosis.ai)
 
 ### **Contributing**
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests
-5. Submit a pull request
+
+1. Create a feature branch
+
+1. Make your changes
+
+1. Add tests
+
+1. Submit a pull request
 
 ## 📄 License
 
@@ -573,12 +664,18 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) file for 
 ## 🙏 Acknowledgments
 
 - **LLVM Project** for the excellent compiler infrastructure
+
 - **GNU EFI** for UEFI development libraries
+
 - **Android Open Source Project** for mobile development tools
+
 - **Matrix.org** for decentralized communication
+
 - **OpenAI** for AI model APIs
+
 - **All contributors** who made this project possible
 
 ---
 
 **🌟 Welcome to the future of AI-powered development with the Neosis LLM System! 🌟**
+

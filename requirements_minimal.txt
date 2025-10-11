@@ -1,0 +1,47 @@
+# Neosis LLM System - Minimal Requirements (Core Functionality Only)
+
+# Essential Core Dependencies
+aiohttp>=3.8.0
+aiofiles>=0.8.0
+python-dotenv>=0.19.0
+requests>=2.28.0
+
+# AI and Machine Learning (Essential only)
+openai>=1.0.0
+numpy>=1.21.0
+torch>=1.12.0
+
+# Web Framework
+fastapi>=0.85.0
+uvicorn>=0.18.0
+
+# Data Management
+sqlalchemy>=1.4.0
+
+# System utilities
+psutil>=5.9.0
+pillow>=9.2.0
+
+# File Processing
+pyyaml>=6.0
+
+# Testing
+pytest>=7.1.0
+pytest-asyncio>=0.19.0
+
+# Wikipedia (fixed)
+wikipedia>=1.4.0
+
+# Development Tools
+setuptools>=65.0.0
+wheel>=0.37.0
+
+# Optional: Matrix support (install separately if needed)
+# matrix-nio>=0.20.0
+
+# Optional: Image generation (install separately if needed)  
+# numba>=0.56.0
+
+# Optional: Android development (install separately if needed)
+# buildozer>=1.4.0
+# kivy>=2.1.0

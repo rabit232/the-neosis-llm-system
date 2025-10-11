@@ -190,24 +190,41 @@ setup_python() {
     # Upgrade pip
     pip install --upgrade pip setuptools wheel
     
-    # Install Python dependencies
-    if [ -f "requirements.txt" ]; then
-        pip install -r requirements.txt
-    else
-        # Install essential packages
-        pip install \
-            fastapi uvicorn \
-            requests aiohttp \
-            numpy pandas matplotlib \
-            pillow opencv-python \
-            torch torchvision \
-            transformers \
-            openai anthropic \
-            matrix-nio \
-            wikipedia \
-            pytest pytest-asyncio \
-            black flake8 mypy
+    # Install Python dependencies with error handling
+    info "Installing Python dependencies..."
+    
+    # Try minimal requirements first
+    if [ -f "requirements_minimal.txt" ]; then
+        info "Installing minimal requirements..."
+        pip install -r requirements_minimal.txt || warning "Some minimal packages failed to install"
     fi
+    
+    # Try to install additional packages individually
+    info "Installing additional packages..."
+    
+    # Core AI packages
+    pip install openai || warning "OpenAI package failed"
+    pip install anthropic || warning "Anthropic package failed"
+    
+    # Try Google Generative AI with fallback
+    pip install "google-generativeai>=0.1.0rc1" || \
+    pip install "google-generativeai==0.1.0rc1" || \
+    warning "Google Generative AI package failed - will use OpenAI only"
+    
+    # Matrix support
+    pip install matrix-nio || warning "Matrix support failed - will be disabled"
+    
+    # Image generation support
+    pip install numba || warning "Numba failed - image generation may be limited"
+    
+    # Wikipedia support
+    pip install wikipedia || warning "Wikipedia support failed"
+    
+    # Web scraping
+    pip install beautifulsoup4 || warning "BeautifulSoup failed"
+    
+    # Android development (optional)
+    pip install buildozer kivy || warning "Android development packages failed - APK generation may be limited"
     
     success "Python environment setup complete"
 }

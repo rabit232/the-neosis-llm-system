@@ -117,6 +117,15 @@ class NeosisRibitUnified:
                     self.capabilities["image_generation"] = True
                     initialization_results["image_generation"] = "✅ Image Generator initialized"
                     self.logger.info("✅ Image Generator loaded")
+                except ImportError as e:
+                    if "numba" in str(e):
+                        self.capabilities["image_generation"] = False
+                        initialization_results["image_generation"] = "⚠️ Image Generator disabled: numba not installed (pip install numba)"
+                        self.logger.warning("⚠️ Image Generator disabled: numba dependency missing")
+                    else:
+                        self.capabilities["image_generation"] = False
+                        initialization_results["image_generation"] = f"❌ Image Generator failed: {e}"
+                        self.logger.error(f"❌ Image Generator initialization failed: {e}")
                 except Exception as e:
                     self.capabilities["image_generation"] = False
                     initialization_results["image_generation"] = f"❌ Image Generator failed: {e}"
@@ -143,6 +152,15 @@ class NeosisRibitUnified:
                     self.capabilities["matrix"] = True
                     initialization_results["matrix"] = "✅ Matrix Client initialized"
                     self.logger.info("✅ Matrix Client loaded")
+                except ImportError as e:
+                    if "aiohttp" in str(e) or "matrix" in str(e):
+                        self.capabilities["matrix"] = False
+                        initialization_results["matrix"] = "⚠️ Matrix Client disabled: dependencies not installed (pip install matrix-nio aiohttp)"
+                        self.logger.warning("⚠️ Matrix Client disabled: missing dependencies")
+                    else:
+                        self.capabilities["matrix"] = False
+                        initialization_results["matrix"] = f"❌ Matrix Client failed: {e}"
+                        self.logger.error(f"❌ Matrix Client initialization failed: {e}")
                 except Exception as e:
                     self.capabilities["matrix"] = False
                     initialization_results["matrix"] = f"❌ Matrix Client failed: {e}"
@@ -168,6 +186,10 @@ class NeosisRibitUnified:
                     self.capabilities["wikipedia"] = True
                     initialization_results["wikipedia"] = "✅ Wikipedia Search initialized"
                     self.logger.info("✅ Wikipedia Search loaded")
+                except ImportError as e:
+                    self.capabilities["wikipedia"] = False
+                    initialization_results["wikipedia"] = "⚠️ Wikipedia disabled: package not installed (pip install wikipedia)"
+                    self.logger.warning("⚠️ Wikipedia disabled: package not installed")
                 except Exception as e:
                     self.capabilities["wikipedia"] = False
                     initialization_results["wikipedia"] = f"❌ Wikipedia failed: {e}"
