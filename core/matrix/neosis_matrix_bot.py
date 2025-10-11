@@ -139,8 +139,17 @@ Just mention me or use commands to interact! 🚀
     
     def _create_mock_neosis(self):
         """Create a mock Neosis system for basic functionality"""
-        from .mock_neosis import MockNeosis
-        return MockNeosis()
+        try:
+            # Try relative import first
+            from .mock_neosis import MockNeosis
+            return MockNeosis()
+        except ImportError:
+            # Fallback to absolute import
+            import sys
+            import os
+            sys.path.insert(0, os.path.dirname(__file__))
+            from mock_neosis import MockNeosis
+            return MockNeosis()
     
     async def start(self):
         """Start the Matrix bot"""

@@ -520,6 +520,18 @@ class NeosisRibitUnified:
             ]
         
         return commands
+    
+    def get_capabilities(self) -> List[str]:
+        """Get list of available capabilities"""
+        return [cap for cap, available in self.capabilities.items() if available]
+    
+    def get_all_capabilities(self) -> Dict[str, bool]:
+        """Get all capabilities with their status"""
+        return self.capabilities.copy()
+    
+    def is_capability_available(self, capability: str) -> bool:
+        """Check if a specific capability is available"""
+        return self.capabilities.get(capability, False)
 
 # Test function
 async def test_unified_system():
