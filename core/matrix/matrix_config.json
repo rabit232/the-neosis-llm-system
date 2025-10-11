@@ -1,0 +1,18 @@
+{
+    "homeserver": "https://matrix.org",
+    "username": "@your-bot:matrix.org",
+    "password": "your-bot-password",
+    "device_name": "Neosis-LLM-Bot",
+    "store_path": "./matrix_store",
+    "authorized_users": [
+        "@your-username:matrix.org"
+    ],
+    "auto_join_rooms": [
+        "#your-room:matrix.org"
+    ],
+    "command_prefix": "!",
+    "bot_name": "Neosis",
+    "enable_encryption": false,
+    "sync_timeout": 30000,
+    "response_delay": 1.0
+}
